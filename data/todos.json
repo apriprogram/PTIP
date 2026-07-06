@@ -1,0 +1,46 @@
+[
+    {
+        "text":  "Sinkron MA \u0026 PT",
+        "done":  true
+    },
+    {
+        "text":  "Sinkron MIS",
+        "done":  true
+    },
+    {
+        "text":  "Kirim Jadwal Sidang",
+        "done":  true
+    },
+    {
+        "text":  "Update Website",
+        "done":  false
+    },
+    {
+        "text":  "Buat Design",
+        "done":  false
+    },
+    {
+        "text":  "Buat Video",
+        "done":  true
+    },
+    {
+        "text":  "Monev SIPP",
+        "done":  true
+    },
+    {
+        "text":  "Buat Website PNGNS 2026",
+        "done":  false
+    },
+    {
+        "text":  "Update Aplikasi Jadwal Sidang Piket Sidang",
+        "done":  false
+    },
+    {
+        "text":  "Aplikasi Survei",
+        "done":  false
+    },
+    {
+        "text":  "Aplikasi Surat Keterangan",
+        "done":  false
+    }
+]

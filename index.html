@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffffff' d='M12 2L1 7h22L12 2zM3 9h2v9H3V9zm5 0h2v9H8V9zm5 0h2v9h-2V9zm5 0h2v9h-2V9zM2 20h20v2H2v-2z'/></svg>" type="image/svg+xml">
     <style>
     :root {
       --blue: #1354ed;
@@ -136,7 +137,7 @@
       align-items: center;
       gap: 8px;
       color: var(--white);
-      font-weight: 600;
+      font-weight: 400;
     }
 
     .brand-mark {
@@ -247,6 +248,18 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(236, 246, 241, 0.28);
+      transform: scale(1.08);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
     }
 
     .icon-btn svg {
@@ -279,7 +292,17 @@
     }
 
     .hero {
-      padding: clamp(34px, 5vw, 58px) min(8vw, 92px) 38px;
+      padding: clamp(34px, 5vw, 58px) clamp(28px, 5vw, 60px) 38px;
+    }
+
+    .hero:has(.noted-layout) {
+      padding-left: 0;
+      padding-right: 0;
+      padding-bottom: 0;
+    }
+
+    .hero:not(.show-sync-heading) {
+      padding-top: 16px;
     }
 
 
@@ -453,7 +476,7 @@
       to { offset-distance: 100%; }
     }
     .sync-layout {
-      width: min(100%, 1380px);
+      width: min(100%, 1440px);
       margin: 42px auto 0;
       display: block;
     }
@@ -807,9 +830,286 @@
       line-height: 1.1;
       font-weight: 600;
     }
+    .notes-panel {
+      width: min(100%, 1320px);
+      margin: 18px auto 0;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .note-link {
+      min-height: 112px;
+      padding: 20px;
+      border-radius: 6px;
+      color: #f5fbff;
+      text-decoration: none;
+      background:
+        linear-gradient(135deg, rgba(225, 240, 235, 0.13), rgba(225, 240, 235, 0.035)),
+        rgba(8, 12, 12, 0.58);
+      box-shadow: inset 0 0 0 1px rgba(230, 242, 236, 0.18);
+      display: grid;
+      align-content: space-between;
+      gap: 16px;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .note-link:hover {
+      transform: translateY(-3px);
+      background:
+        linear-gradient(135deg, rgba(225, 240, 235, 0.17), rgba(225, 240, 235, 0.05)),
+        rgba(11, 16, 16, 0.68);
+    }
+
+    .note-link strong {
+      font-size: 16px;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+
+    .note-link span {
+      color: rgba(225, 235, 231, 0.68);
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .notes-toolbar {
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .notes-toolbar input {
+      min-height: 42px;
+      width: 100%;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 6px;
+      color: #eef6ff;
+      background: rgba(8, 12, 12, 0.68);
+      box-shadow: inset 0 0 0 1px rgba(230, 242, 236, 0.18);
+      outline: none;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .notes-toolbar input::placeholder {
+      color: rgba(225, 235, 231, 0.5);
+    }
+
+    .notes-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-btn {
+      min-height: 36px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 999px;
+      color: #050706;
+      background: #f0f4ef;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .note-btn.secondary {
+      color: #eef6ff;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(230, 242, 236, 0.16);
+    }
+
+    .note-status {
+      min-height: 20px;
+      margin-bottom: 10px;
+      color: rgba(225, 235, 231, 0.72);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .note-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-link-card {
+      min-height: 138px;
+      padding: 20px;
+      border-radius: 6px;
+      color: #f5fbff;
+      background:
+        linear-gradient(135deg, rgba(225, 240, 235, 0.13), rgba(225, 240, 235, 0.035)),
+        rgba(8, 12, 12, 0.58);
+      box-shadow: inset 0 0 0 1px rgba(230, 242, 236, 0.18);
+      display: grid;
+      align-content: space-between;
+      gap: 16px;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .note-link-card:hover {
+      transform: translateY(-3px);
+      background:
+        linear-gradient(135deg, rgba(225, 240, 235, 0.17), rgba(225, 240, 235, 0.05)),
+        rgba(11, 16, 16, 0.68);
+    }
+
+    .note-open {
+      color: inherit;
+      text-decoration: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .note-open strong {
+      font-size: 16px;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+
+    .note-open span {
+      color: rgba(225, 235, 231, 0.68);
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .noted-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .noted-column {
+      min-height: calc(100vh - 80px);
+      min-width: 0;
+      padding: 16px 20px;
+      border: 0;
+      border-right: 1px solid rgba(230, 242, 236, 0.16);
+      background: rgba(2, 6, 7, 0.2);
+    }
+
+    .noted-column:last-child {
+      border-right: 0;
+    }
+
+    .noted-column-title {
+      margin-bottom: 12px;
+      color: rgba(245, 251, 255, 0.9);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .todo-toolbar {
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .todo-toolbar input {
+      min-height: 42px;
+      width: 100%;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 6px;
+      color: #eef6ff;
+      background: rgba(8, 12, 12, 0.68);
+      box-shadow: inset 0 0 0 1px rgba(230, 242, 236, 0.18);
+      outline: none;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .todo-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .note-btn.icon-btn {
+      min-width: 36px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .note-btn.icon-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .todo-item {
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: rgba(8, 12, 12, 0.58);
+      box-shadow: inset 0 0 0 1px rgba(230, 242, 236, 0.18);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .todo-check {
+      width: 32px;
+      height: 32px;
+      appearance: none;
+      -webkit-appearance: none;
+      border-radius: 5px;
+      border: 1.5px solid rgba(230, 242, 236, 0.4);
+      background: rgba(8, 12, 12, 0.4);
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+    }
+
+    .todo-check::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      transform: scale(0);
+      transition: 120ms transform ease-in-out;
+      box-shadow: inset 1em 1em #f0f4ef;
+      background-color: #f0f4ef;
+      transform-origin: center;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+
+    .todo-check:checked::before {
+      transform: scale(1);
+    }
+
+    .todo-text {
+      color: #f5fbff;
+      font-size: 14px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .todo-item.is-done .todo-text {
+      color: rgba(225, 235, 231, 0.52);
+      text-decoration: line-through;
+    }
 
     .web-frame-panel {
-      width: min(100%, 1640px);
+      width: 100%;
       height: calc(100vh - 150px);
       min-height: 680px;
       margin: 20px auto 0;
@@ -998,6 +1298,10 @@
         padding: 28px 4px 10px;
       }
 
+      .hero:not(.show-sync-heading) {
+        padding-top: 64px;
+      }
+
       .hero::before,
       .hero::after {
         display: none;
@@ -1024,6 +1328,30 @@
         height: calc(100vh - 120px);
         min-height: 520px;
         margin-top: 14px;
+      }
+
+      .notes-panel {
+        margin-top: 14px;
+      }
+
+      .notes-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .noted-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .noted-column {
+        min-height: auto;
+      }
+
+      .todo-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .notes-actions {
+        justify-content: flex-start;
       }
 
       .sync-main {
@@ -1092,13 +1420,17 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M7 7h10v10H7z" stroke-width="2" stroke-linejoin="round"></path><path d="M4 12h3M17 12h3M12 4v3M12 17v3" stroke-width="2" stroke-linecap="round"></path></svg>
             <span>Sinkron SIPP</span>
           </button>
+          <button class="tab-item" type="button" data-tab="sipp-dashboard">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="3" width="7" height="7" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="14" width="7" height="7" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="14" width="7" height="7" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span>SIPP</span>
+          </button>
           <button class="tab-item" type="button" data-tab="jadwal-sidang">
             <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v4M17 3v4M4 9h16M6 5h12a2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             <span>Jadwal Sidang</span>
           </button>
           <button class="tab-item" type="button" data-tab="website">
             <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke-width="2"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke-width="2" stroke-linecap="round"></path></svg>
-            <span>Website</span>
+            <span>Noted</span>
           </button>
         </nav>
         <nav class="toolbar" aria-label="Toolbar">
@@ -1110,6 +1442,14 @@
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
               <path d="M13.7 21a2 2 0 01-3.4 0" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="fullscreenBtn" type="button" title="Layar Penuh">
+            <svg id="iconFullscreen" viewBox="0 0 24 24" fill="none">
+              <path d="M3 3h6M3 3v6M3 3l6 6M21 3h-6M21 3v6M21 3l-6 6M3 21h6M3 21v-6M3 21l6-6M21 21h-6M21 21v-6M21 21l-6-6" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg id="iconExitFullscreen" viewBox="0 0 24 24" fill="none" style="display:none">
+              <path d="M9 9L3 3M9 9H3M9 9V3M15 9l6-6M15 9h6M15 9V3M9 15l-6 6M9 15H3M9 15v6M15 15l6 6M15 15h6M15 15v6" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </button>
         </nav>
@@ -1202,7 +1542,13 @@
 
         <section class="tab-panel" data-panel="sync-sipp">
           <div class="web-frame-panel">
-            <iframe src="http://192.168.0.1/mis/sinkronisasi" title="Sinkronisasi SIPP Online" loading="lazy"></iframe>
+            <iframe src="/mis/sinkronisasi" title="Sinkronisasi SIPP Online" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="sipp-dashboard">
+          <div class="web-frame-panel">
+            <iframe src="/sipp/dashboard" title="SIPP Dashboard" loading="lazy"></iframe>
           </div>
         </section>
 
@@ -1213,7 +1559,33 @@
         </section>
 
         <section class="tab-panel" data-panel="website">
-          <div class="empty-page"><h2>Website</h2></div>
+          <div class="notes-panel noted-layout">
+            <section class="noted-column" aria-label="Noted link">
+              <div class="noted-column-title">Noted Link</div>
+              <form class="notes-toolbar" id="noteForm">
+                <input id="noteName" type="text" placeholder="Nama link" autocomplete="off" required>
+                <input id="noteUrl" type="url" placeholder="https://..." autocomplete="off" required>
+                <div class="notes-actions">
+                  <button class="note-btn" id="noteSubmit" type="submit">Tambah</button>
+                  <button class="note-btn secondary" id="noteCancel" type="button" hidden>Batal</button>
+                </div>
+              </form>
+              <div class="note-status" id="noteStatus" aria-live="polite"></div>
+              <div class="notes-grid" id="notesGrid" aria-label="Daftar link noted"></div>
+            </section>
+            <section class="noted-column" aria-label="Todo">
+              <div class="noted-column-title">Todo</div>
+              <form class="todo-toolbar" id="todoForm">
+                <input id="todoText" type="text" placeholder="Tulis todo" autocomplete="off" required>
+                <div class="notes-actions">
+                  <button class="note-btn" id="todoSubmit" type="submit">Tambah</button>
+                  <button class="note-btn secondary" id="todoCancel" type="button" hidden>Batal</button>
+                </div>
+              </form>
+              <div class="note-status" id="todoStatus" aria-live="polite"></div>
+              <div class="todo-list" id="todoList" aria-label="Daftar todo"></div>
+            </section>
+          </div>
         </section>
       </div>
     </section>
@@ -1230,7 +1602,33 @@
     const logTitle = document.getElementById("logTitle");
     const logStatus = document.getElementById("logStatus");
     const terminalLog = document.getElementById("terminalLog");
+    const notesGrid = document.getElementById("notesGrid");
+    const noteForm = document.getElementById("noteForm");
+    const noteName = document.getElementById("noteName");
+    const noteUrl = document.getElementById("noteUrl");
+    const noteSubmit = document.getElementById("noteSubmit");
+    const noteCancel = document.getElementById("noteCancel");
+    const noteStatus = document.getElementById("noteStatus");
+    const todoForm = document.getElementById("todoForm");
+    const todoText = document.getElementById("todoText");
+    const todoSubmit = document.getElementById("todoSubmit");
+    const todoCancel = document.getElementById("todoCancel");
+    const todoStatus = document.getElementById("todoStatus");
+    const todoList = document.getElementById("todoList");
     let activeTimer = null;
+    let notesData = [];
+    let todosData = [];
+    let editingNoteIndex = -1;
+    let editingTodoIndex = -1;
+
+    const fallbackNotes = [
+      {
+        "name": "Monev SIPP",
+        "url": "https://drive.google.com/drive/folders/1diNCb_RzimzDGlzicAMILVF9kdhwGkou"
+      }
+    ];
+
+    const fallbackTodos = [];
 
     const statusIcons = {
       ready: '<svg viewBox="0 0 24 24" fill="none"><path d="M7 7h11M14 3l4 4-4 4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17 17H6M10 13l-4 4 4 4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
@@ -1288,6 +1686,402 @@
 
     moveTabIndicator(document.querySelector(".tab-item.is-active"));
     window.addEventListener("resize", () => moveTabIndicator(document.querySelector(".tab-item.is-active")));
+
+    function setNoteStatus(text) {
+      if (noteStatus) noteStatus.textContent = text || "";
+    }
+
+    function getNotesFilePath() {
+      const fso = new ActiveXObject("Scripting.FileSystemObject");
+      let currentPath = decodeURIComponent(window.location.pathname);
+      currentPath = currentPath.replace(/^\/([A-Za-z]:)/, "$1").replace(/\//g, "\\");
+      return fso.BuildPath(fso.BuildPath(fso.GetParentFolderName(currentPath), "data"), "notes.json");
+    }
+
+    function readNotesFromJsonFile() {
+      const fso = new ActiveXObject("Scripting.FileSystemObject");
+      const path = getNotesFilePath();
+      if (!fso.FileExists(path)) return fallbackNotes;
+      const file = fso.OpenTextFile(path, 1, false);
+      const text = file.ReadAll();
+      file.Close();
+      return JSON.parse(text || "[]");
+    }
+
+    function writeNotesToJsonFile(notes) {
+      const fso = new ActiveXObject("Scripting.FileSystemObject");
+      const path = getNotesFilePath();
+      const folder = fso.GetParentFolderName(path);
+      if (!fso.FolderExists(folder)) fso.CreateFolder(folder);
+      const file = fso.OpenTextFile(path, 2, true);
+      file.Write(JSON.stringify(notes, null, 2));
+      file.Close();
+    }
+
+    function getTodosFilePath() {
+      const fso = new ActiveXObject("Scripting.FileSystemObject");
+      let currentPath = decodeURIComponent(window.location.pathname);
+      currentPath = currentPath.replace(/^\/([A-Za-z]:)/, "$1").replace(/\//g, "\\");
+      return fso.BuildPath(fso.BuildPath(fso.GetParentFolderName(currentPath), "data"), "todos.json");
+    }
+
+    function readTodosFromJsonFile() {
+      const fso = new ActiveXObject("Scripting.FileSystemObject");
+      const path = getTodosFilePath();
+      if (!fso.FileExists(path)) return fallbackTodos;
+      const file = fso.OpenTextFile(path, 1, false);
+      const text = file.ReadAll();
+      file.Close();
+      return JSON.parse(text || "[]");
+    }
+
+    function writeTodosToJsonFile(todos) {
+      const fso = new ActiveXObject("Scripting.FileSystemObject");
+      const path = getTodosFilePath();
+      const folder = fso.GetParentFolderName(path);
+      if (!fso.FolderExists(folder)) fso.CreateFolder(folder);
+      const file = fso.OpenTextFile(path, 2, true);
+      file.Write(JSON.stringify(todos, null, 2));
+      file.Close();
+    }
+
+    function renderNotes(notes) {
+      if (!notesGrid) return;
+      notesData = Array.isArray(notes) ? notes : [];
+      notesGrid.innerHTML = "";
+      if (!notesData.length) {
+        setNoteStatus("Belum ada data noted.");
+        return;
+      }
+      notesData.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "note-link-card";
+
+        const link = document.createElement("a");
+        link.className = "note-open";
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+
+        const title = document.createElement("strong");
+        title.textContent = item.name;
+
+        const url = document.createElement("span");
+        url.textContent = item.url;
+
+        const actions = document.createElement("div");
+        actions.className = "note-card-actions";
+
+        const editButton = document.createElement("button");
+        editButton.className = "note-btn secondary icon-btn";
+        editButton.type = "button";
+        editButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+        editButton.title = "Edit";
+        editButton.addEventListener("click", () => startEditNote(index));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "note-btn secondary icon-btn";
+        deleteButton.type = "button";
+        deleteButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>';
+        deleteButton.title = "Hapus";
+        deleteButton.addEventListener("click", () => deleteNote(index));
+
+        link.appendChild(title);
+        link.appendChild(url);
+        actions.appendChild(editButton);
+        actions.appendChild(deleteButton);
+        card.appendChild(link);
+        card.appendChild(actions);
+        notesGrid.appendChild(card);
+      });
+    }
+
+    function resetNoteForm() {
+      editingNoteIndex = -1;
+      if (noteForm) noteForm.reset();
+      if (noteSubmit) noteSubmit.textContent = "Tambah";
+      if (noteCancel) noteCancel.hidden = true;
+    }
+
+    function startEditNote(index) {
+      const item = notesData[index];
+      if (!item) return;
+      editingNoteIndex = index;
+      noteName.value = item.name;
+      noteUrl.value = item.url;
+      noteSubmit.textContent = "Simpan";
+      noteCancel.hidden = false;
+      noteName.focus();
+      setNoteStatus("Mengedit: " + item.name);
+    }
+
+    async function persistNotes(notes) {
+      if (canRunLocalBatch()) {
+        writeNotesToJsonFile(notes);
+        return;
+      }
+      const payload = encodeURIComponent(JSON.stringify(notes));
+      const response = await fetch("/api/notes?payload=" + payload, { method: "POST" });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error || "Gagal menyimpan data noted.");
+    }
+
+    async function saveNotes(notes, message) {
+      await persistNotes(notes);
+      renderNotes(notes);
+      resetNoteForm();
+      setNoteStatus(message || "Data noted tersimpan.");
+    }
+
+    async function deleteNote(index) {
+      const item = notesData[index];
+      if (!item) return;
+      const nextNotes = notesData.filter((_, itemIndex) => itemIndex !== index);
+      try {
+        await saveNotes(nextNotes, "Data dihapus: " + item.name);
+      } catch (error) {
+        setNoteStatus("Gagal menghapus data. " + error.message);
+      }
+    }
+
+    async function loadNotes() {
+      try {
+        if (canRunLocalBatch()) {
+          const notes = readNotesFromJsonFile();
+          renderNotes(Array.isArray(notes) ? notes : fallbackNotes);
+          return;
+        }
+        const response = await fetch("data/notes.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Data noted belum tersedia.");
+        const notes = await response.json();
+        renderNotes(Array.isArray(notes) ? notes : fallbackNotes);
+      } catch (error) {
+        renderNotes(fallbackNotes);
+      }
+    }
+
+    if (noteForm) {
+      noteForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const name = noteName.value.trim();
+        const url = noteUrl.value.trim();
+        if (!name || !url) return;
+        const nextNotes = notesData.slice();
+        const item = { name, url };
+        if (editingNoteIndex >= 0) {
+          nextNotes[editingNoteIndex] = item;
+        } else {
+          nextNotes.push(item);
+        }
+        try {
+          await saveNotes(nextNotes, editingNoteIndex >= 0 ? "Data noted diperbarui." : "Data noted ditambahkan.");
+        } catch (error) {
+          setNoteStatus("Gagal menyimpan data. Buka lewat JALANKAN_APLIKASI.bat atau APLIKASI_SINKRON.hta agar JSON bisa tersimpan.");
+        }
+      });
+    }
+
+    if (noteCancel) {
+      noteCancel.addEventListener("click", () => {
+        resetNoteForm();
+        setNoteStatus("");
+      });
+    }
+
+
+    function setTodoStatus(text) {
+      if (todoStatus) todoStatus.textContent = text || "";
+    }
+
+    function renderTodos(todos) {
+      if (!todoList) return;
+      todosData = Array.isArray(todos) ? todos : [];
+      todoList.innerHTML = "";
+      if (!todosData.length) {
+        setTodoStatus("Belum ada todo.");
+        return;
+      }
+      setTodoStatus("");
+      todosData.forEach((item, index) => {
+        const row = document.createElement("article");
+        row.className = "todo-item" + (item.done ? " is-done" : "");
+        row.draggable = true;
+        
+        row.addEventListener("dragstart", (e) => {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", index);
+          row.style.opacity = "0.5";
+        });
+        
+        row.addEventListener("dragend", () => {
+          row.style.opacity = "1";
+          row.style.borderTop = "";
+          row.style.borderBottom = "";
+        });
+        
+        row.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "move";
+          const rect = row.getBoundingClientRect();
+          const midY = rect.top + rect.height / 2;
+          if (e.clientY < midY) {
+            row.style.borderTop = "2px solid #1354ed";
+            row.style.borderBottom = "";
+          } else {
+            row.style.borderTop = "";
+            row.style.borderBottom = "2px solid #1354ed";
+          }
+        });
+        
+        row.addEventListener("dragleave", () => {
+          row.style.borderTop = "";
+          row.style.borderBottom = "";
+        });
+        
+        row.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          row.style.borderTop = "";
+          row.style.borderBottom = "";
+          const fromIndex = parseInt(e.dataTransfer.getData("text/plain"), 10);
+          if (isNaN(fromIndex) || fromIndex === index) return;
+          
+          const rect = row.getBoundingClientRect();
+          const midY = rect.top + rect.height / 2;
+          let toIndex = e.clientY < midY ? index : index + 1;
+          if (fromIndex < toIndex) toIndex--; // Adjust index because the element is removed first
+          
+          const nextTodos = todosData.slice();
+          const [movedItem] = nextTodos.splice(fromIndex, 1);
+          nextTodos.splice(toIndex, 0, movedItem);
+          try {
+            await saveTodos(nextTodos, "Urutan diperbarui.");
+          } catch (error) {
+            setTodoStatus("Gagal menyimpan. " + error.message);
+          }
+        });
+
+        const checkbox = document.createElement("input");
+        checkbox.className = "todo-check";
+        checkbox.type = "checkbox";
+        checkbox.checked = !!item.done;
+        checkbox.addEventListener("change", () => toggleTodo(index));
+
+        const text = document.createElement("div");
+        text.className = "todo-text";
+        text.textContent = item.text;
+
+        const actions = document.createElement("div");
+        actions.className = "note-card-actions";
+
+        const editButton = document.createElement("button");
+        editButton.className = "note-btn secondary icon-btn";
+        editButton.type = "button";
+        editButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+        editButton.title = "Edit";
+        editButton.addEventListener("click", () => startEditTodo(index));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "note-btn secondary icon-btn";
+        deleteButton.type = "button";
+        deleteButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>';
+        deleteButton.title = "Hapus";
+        deleteButton.addEventListener("click", () => deleteTodo(index));
+
+        actions.appendChild(editButton);
+        actions.appendChild(deleteButton);
+        row.appendChild(checkbox);
+        row.appendChild(text);
+        row.appendChild(actions);
+        todoList.appendChild(row);
+      });
+    }
+
+    function resetTodoForm() {
+      editingTodoIndex = -1;
+      if (todoForm) todoForm.reset();
+      if (todoSubmit) todoSubmit.textContent = "Tambah";
+      if (todoCancel) todoCancel.hidden = true;
+    }
+
+    function startEditTodo(index) {
+      const item = todosData[index];
+      if (!item) return;
+      editingTodoIndex = index;
+      todoText.value = item.text;
+      todoSubmit.textContent = "Simpan";
+      todoCancel.hidden = false;
+      todoText.focus();
+      setTodoStatus("Mengedit todo");
+    }
+
+    async function persistTodos(todos) {
+      if (canRunLocalBatch()) {
+        writeTodosToJsonFile(todos);
+        return;
+      }
+      const payload = encodeURIComponent(JSON.stringify(todos));
+      const response = await fetch("/api/todos?payload=" + payload, { method: "POST" });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error || "Gagal menyimpan todo.");
+    }
+
+    async function saveTodos(todos, message) {
+      await persistTodos(todos);
+      renderTodos(todos);
+      resetTodoForm();
+      setTodoStatus(message || "Todo tersimpan.");
+    }
+
+    async function toggleTodo(index) {
+      const nextTodos = todosData.slice();
+      if (!nextTodos[index]) return;
+      nextTodos[index] = { text: nextTodos[index].text, done: !nextTodos[index].done };
+      try { await saveTodos(nextTodos, "Todo diperbarui."); } catch (error) { setTodoStatus("Gagal menyimpan todo. " + error.message); }
+    }
+
+    async function deleteTodo(index) {
+      const nextTodos = todosData.filter((_, itemIndex) => itemIndex !== index);
+      try { await saveTodos(nextTodos, "Todo dihapus."); } catch (error) { setTodoStatus("Gagal menghapus todo. " + error.message); }
+    }
+
+    async function loadTodos() {
+      try {
+        if (canRunLocalBatch()) {
+          const todos = readTodosFromJsonFile();
+          renderTodos(Array.isArray(todos) ? todos : fallbackTodos);
+          return;
+        }
+        const response = await fetch("data/todos.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Data todo belum tersedia.");
+        const todos = await response.json();
+        renderTodos(Array.isArray(todos) ? todos : fallbackTodos);
+      } catch (error) {
+        renderTodos(fallbackTodos);
+      }
+    }
+
+    if (todoForm) {
+      todoForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const text = todoText.value.trim();
+        if (!text) return;
+        const nextTodos = todosData.slice();
+        const item = { text, done: editingTodoIndex >= 0 ? !!nextTodos[editingTodoIndex].done : false };
+        if (editingTodoIndex >= 0) nextTodos[editingTodoIndex] = item;
+        else nextTodos.push(item);
+        try { await saveTodos(nextTodos, editingTodoIndex >= 0 ? "Todo diperbarui." : "Todo ditambahkan."); }
+        catch (error) { setTodoStatus("Gagal menyimpan todo. Buka lewat JALANKAN_APLIKASI.bat atau APLIKASI_SINKRON.hta agar JSON bisa tersimpan."); }
+      });
+    }
+
+    if (todoCancel) {
+      todoCancel.addEventListener("click", () => {
+        resetTodoForm();
+        setTodoStatus("");
+      });
+    }
+    loadNotes();
+    loadTodos();
 
 
     function canRunLocalBatch() {
@@ -1463,6 +2257,32 @@
         menu.querySelector(".menu-dot").setAttribute("aria-expanded", "false");
       });
     });
+
+    // Fullscreen toggle
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const iconFullscreen = document.getElementById("iconFullscreen");
+    const iconExitFullscreen = document.getElementById("iconExitFullscreen");
+
+    function updateFullscreenIcon() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      iconFullscreen.style.display = isFs ? "none" : "";
+      iconExitFullscreen.style.display = isFs ? "" : "none";
+      fullscreenBtn.title = isFs ? "Keluar Layar Penuh" : "Layar Penuh";
+    }
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    });
+
+    document.addEventListener("fullscreenchange", updateFullscreenIcon);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenIcon);
   </script>
 </body>
 </html>
